@@ -10,7 +10,7 @@ import type { Quote, Trip } from "@/lib/types";
 /** The owner edits three plans (line items and margin), then sends them to the customer. */
 export default function QuoteBuilder({ trip }: { trip: Trip }) {
   const [quotes, setQuotes] = useState<Quote[]>(() =>
-    (trip.quotes.length ? trip.quotes : buildQuotes(trip.stops, trip.adults, trip.children)).map((q) => ({ ...q, summary: q.summary || tierBlurb[q.tier] })),
+    (trip.quotes.length ? trip.quotes : buildQuotes(trip.stops, trip.adults, trip.children, trip.origin)).map((q) => ({ ...q, summary: q.summary || tierBlurb[q.tier] })),
   );
   const [sent, setSent] = useState(false);
 
