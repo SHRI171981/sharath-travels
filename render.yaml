@@ -1,7 +1,8 @@
-# Sharath demo: a static site (no server, the backend runs in the browser).
+# Yonder demo: a static site (no server, the backend runs in the browser).
 # In Render: New > Blueprint > pick this repo.
 services:
   - type: web
+    # the service keeps its original name so the live URL (shri-sharath-travels.onrender.com) does not change
     name: shri-sharath-travels
     runtime: static
     buildCommand: npm ci && npm run build
