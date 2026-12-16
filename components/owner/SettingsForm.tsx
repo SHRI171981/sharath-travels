@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { resetDemo, saveSettings } from "@/lib/mock/api";
+import { saveSettings } from "@/lib/mock/api";
 import { useDB } from "@/lib/mock/store";
 import type { DB } from "@/lib/types";
 
@@ -9,7 +9,6 @@ export default function SettingsForm() {
   const db = useDB();
   const [draft, setDraft] = useState<DB["settings"] | null>(null);
   const [saved, setSaved] = useState(false);
-  const [sure, setSure] = useState(false);
   if (!db) return <div className="h-96" />;
   const s = draft ?? db.settings;
   const set = (patch: Partial<typeof s>) => setDraft({ ...s, ...patch });
@@ -34,13 +33,6 @@ export default function SettingsForm() {
         </div>
       </section>
 
-      <section className="mt-6 rounded-2xl bg-white p-6">
-        <h2 className="text-xl font-semibold">Demo data</h2>
-        <p className="mt-1 text-sm text-muted">All trips, customers and payments in this demo are sample data stored in this browser. Resetting brings back the starting set.</p>
-        <button className={`btn mt-4 ${sure ? "bg-rose-600 text-white" : "btn-ghost"}`} onClick={() => { if (!sure) { setSure(true); setTimeout(() => setSure(false), 4000); return; } resetDemo(); }}>
-          {sure ? "Click again to reset everything" : "Reset demo data"}
-        </button>
-      </section>
     </div>
   );
 }

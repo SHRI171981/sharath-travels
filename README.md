@@ -24,7 +24,7 @@ There is no login. The bar at the top of every page switches the view in one cli
 
 The "backend" is `lib/mock`: a small in-browser database stored in `localStorage`, seeded with 28 customers and about 45 trips across every status. `lib/mock/api.ts` exposes the same operations a real API would (create a request, send quotes, approve, submit and confirm a payment, send a message). The screens only call those functions, so a real server can replace the mock without changing the screens.
 
-Use **Reset data** in the top bar (or Settings in the owner view) to go back to the starting data.
+Resetting the demo data is deliberately not offered in the interface: it would be a super-admin action, and that role is not built yet. To start over, clear this site's data in the browser (or bump `DB_VERSION` in `lib/mock/seed.ts`).
 
 ## Run it
 
