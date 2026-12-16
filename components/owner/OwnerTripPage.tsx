@@ -75,7 +75,7 @@ export default function OwnerTripPage() {
           {editable && (
             <Card title={trip.quotes.length ? "Plans sent: edit and re-send" : "Build the three plans"}>
               <p className="-mt-2 mb-4 text-sm text-muted">Prices start from the route and traveller numbers. Change any line or margin, then send.</p>
-              <QuoteBuilder key={trip.id + trip.quotes.length} trip={trip} />
+              <QuoteBuilder key={trip.id} trip={trip} />
             </Card>
           )}
 
