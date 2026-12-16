@@ -25,14 +25,15 @@ const findTrip = (db: { trips: Trip[] }, id: string) => db.trips.find((t) => t.i
 
 // ---------- session / role switch
 
+// Switching view remembers who the customer was, so "Customer" returns to the same person.
 export function viewAsVisitor() {
-  setSession({ role: "visitor" });
+  setSession({ role: "visitor", customerId: getSession().customerId });
 }
 export function viewAsOwner() {
-  setSession({ role: "owner" });
+  setSession({ role: "owner", customerId: getSession().customerId });
 }
-export function viewAsCustomer(customerId = DEMO_CUSTOMER_ID) {
-  setSession({ role: "customer", customerId });
+export function viewAsCustomer(customerId?: string) {
+  setSession({ role: "customer", customerId: customerId ?? getSession().customerId ?? DEMO_CUSTOMER_ID });
 }
 export function resetDemo() {
   resetAll();

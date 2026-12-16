@@ -25,7 +25,7 @@ export default function QuoteBuilder({ trip }: { trip: Trip }) {
 
   return (
     <div>
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid gap-4 min-[1750px]:grid-cols-3">
         {quotes.map((q, i) => {
           const cost = q.lines.reduce((a, l) => a + (l.amount || 0), 0);
           return (
