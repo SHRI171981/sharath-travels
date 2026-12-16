@@ -111,8 +111,9 @@ export default function TripBuilder() {
       const j = i + dir;
       if (j < 0 || j >= s.length) return s;
       const c = [...s];
+      const modes = c.map((x) => x.transportIn); // modes stay with the position, so the first stop keeps its flight
       [c[i], c[j]] = [c[j], c[i]];
-      return c;
+      return c.map((x, k) => ({ ...x, transportIn: modes[k] }));
     });
 
   const submit = () => {
@@ -191,7 +192,7 @@ export default function TripBuilder() {
                       <div className="flex shrink-0 text-muted">
                         <button type="button" aria-label="Move up" className="h-9 w-9 rounded-full hover:bg-white disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
                         <button type="button" aria-label="Move down" className="h-9 w-9 rounded-full hover:bg-white disabled:opacity-30" disabled={i === stops.length - 1} onClick={() => move(i, 1)}>↓</button>
-                        <button type="button" aria-label="Remove" className="h-9 w-9 rounded-full text-rose-600 hover:bg-white" onClick={() => setStops((x) => x.filter((_, j) => j !== i))}>✕</button>
+                        <button type="button" aria-label="Remove" className="h-9 w-9 rounded-full text-rose-600 hover:bg-white" onClick={() => setStops((x) => x.filter((_, j) => j !== i).map((y, k) => (i === 0 && k === 0 ? { ...y, transportIn: x[0].transportIn } : y)))}>✕</button>
                       </div>
                     </div>
 
