@@ -12,8 +12,22 @@ const steps: { key: TripStatus; label: string }[] = [
 export default function TripProgress({ status }: { status: TripStatus }) {
   if (status === "cancelled") return <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">This trip was cancelled.</div>;
   const at = steps.findIndex((s) => s.key === status);
+  const doneAll = status === "completed";
   return (
-    <ol className="flex w-full items-center">
+    <>
+      {/* phone: one line and a segmented bar */}
+      <div className="sm:hidden">
+        <div className="flex items-baseline justify-between text-sm">
+          <span className="font-semibold">{doneAll ? "All done" : `Step ${at + 1} of ${steps.length}`}</span>
+          <span className="text-muted">{steps[at].label}{at < steps.length - 1 && !doneAll ? ` → ${steps[at + 1].label}` : ""}</span>
+        </div>
+        <div className="mt-2 flex gap-1.5">
+          {steps.map((s, i) => (
+            <span key={s.key} className={`h-1.5 flex-1 rounded-full ${i < at || doneAll ? "bg-brand-700" : i === at ? "bg-saffron-500" : "bg-line"}`} />
+          ))}
+        </div>
+      </div>
+    <ol className="hidden w-full items-center sm:flex">
       {steps.map((s, i) => {
         const done = i < at || status === "completed";
         const current = i === at && status !== "completed";
@@ -34,5 +48,6 @@ export default function TripProgress({ status }: { status: TripStatus }) {
         );
       })}
     </ol>
+    </>
   );
 }

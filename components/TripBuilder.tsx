@@ -135,7 +135,7 @@ export default function TripBuilder() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="grid gap-6 pb-24 lg:grid-cols-[1fr_380px] lg:gap-8 lg:pb-0">
+    <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[1fr_380px] lg:gap-8 lg:pb-0">
       <div className="min-w-0 space-y-6">
         {/* 1 travellers */}
         <section className="card p-4 sm:p-6">

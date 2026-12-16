@@ -70,7 +70,7 @@ export default function CustomerTripPage() {
       <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-4xl font-semibold">{tripTitle(trip)}</h1>
+            <h1 className="text-2xl font-semibold sm:text-4xl">{tripTitle(trip)}</h1>
             <StatusBadge status={trip.status} />
           </div>
           <p className="mt-2 text-muted">
@@ -85,7 +85,7 @@ export default function CustomerTripPage() {
         <div className="mt-5 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">{nextStepForCustomer(trip)}</div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           {showPlans && (
             <Section
