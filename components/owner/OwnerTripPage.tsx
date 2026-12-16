@@ -65,7 +65,7 @@ export default function OwnerTripPage() {
             <dl className="grid gap-4 text-sm sm:grid-cols-4">
               <div><dt className="text-muted">Travellers</dt><dd className="font-semibold">{trip.adults} adults{trip.children ? `, ${trip.children} children` : ""}</dd></div>
               <div><dt className="text-muted">Budget</dt><dd className="font-semibold">{trip.budget}</dd></div>
-              <div><dt className="text-muted">Customer's estimate</dt><dd className="font-semibold">{inr(trip.estimate)}</dd></div>
+              <div><dt className="text-muted">Customer&apos;s estimate</dt><dd className="font-semibold">{inr(trip.estimate)}</dd></div>
               <div><dt className="text-muted">Received</dt><dd className="font-semibold">{fmtDateTime(trip.createdAt)}</dd></div>
             </dl>
             {trip.notes && <p className="mt-4 rounded-xl bg-paper p-3 text-sm">&ldquo;{trip.notes}&rdquo;</p>}

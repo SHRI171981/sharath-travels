@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useDB } from "@/lib/mock/store";
 import { confirmedPaid, customerOf, fmtDate, inr, inrShort, isLive, outstanding, timeAgo, tripTitle, tripValue } from "@/lib/trip";
 import type { Trip } from "@/lib/types";
@@ -21,9 +22,9 @@ function Tile({ label, value, sub, tone = "" }: { label: string; value: string; 
 
 export default function Dashboard() {
   const db = useDB();
+  const [now] = useState(() => Date.now());
   if (!db) return <div className="h-96" />;
 
-  const now = Date.now();
   const trips = db.trips;
   const count = (s: Trip["status"]) => trips.filter((t) => t.status === s).length;
 
