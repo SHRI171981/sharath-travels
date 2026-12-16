@@ -57,8 +57,8 @@ export default function MyTrips() {
   const card = (t: (typeof mine)[number]) => {
     const d = bySlug(t.stops[0].destination)!;
     return (
-      <Link key={t.id} href={`/my-trips/trip/?id=${t.id}`} className="card group flex gap-4 overflow-hidden p-3 transition hover:shadow-xl hover:shadow-brand-900/10">
-        <div className="relative h-28 w-40 shrink-0 overflow-hidden rounded-xl">
+      <Link key={t.id} href={`/my-trips/trip/?id=${t.id}`} className="card group flex flex-col gap-3 overflow-hidden p-3 transition sm:flex-row sm:gap-4 hover:shadow-xl hover:shadow-brand-900/10">
+        <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-40">
           <Image src={d.imageSm} alt={d.name} fill sizes="160px" className="object-cover transition duration-500 group-hover:scale-105" />
         </div>
         <div className="min-w-0 flex-1 py-1">
@@ -85,10 +85,10 @@ export default function MyTrips() {
       </div>
 
       {live.length > 0 && <h2 className="mt-10 mb-4 text-xl font-semibold">Current and upcoming</h2>}
-      <div className="grid gap-4 lg:grid-cols-2">{live.map(card)}</div>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{live.map(card)}</div>
 
       {past.length > 0 && <h2 className="mt-10 mb-4 text-xl font-semibold">Past trips</h2>}
-      <div className="grid gap-4 lg:grid-cols-2">{past.map(card)}</div>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{past.map(card)}</div>
 
       {mine.length === 0 && (
         <div className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center text-muted">No trips yet. <Link href="/plan/" className="font-semibold text-brand-600">Plan your first one</Link>.</div>

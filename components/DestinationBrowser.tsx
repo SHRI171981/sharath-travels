@@ -31,7 +31,7 @@ export default function DestinationBrowser() {
             {styleLabels[s]}
           </button>
         ))}
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a place" className="input ml-auto !w-56" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a place" className="input sm:ml-auto sm:!w-56" />
       </div>
 
       <p className="mt-5 text-sm text-muted">

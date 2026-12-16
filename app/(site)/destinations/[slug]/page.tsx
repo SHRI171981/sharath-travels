@@ -22,17 +22,17 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
   return (
     <main>
-      <section className="relative h-[460px] overflow-hidden bg-brand-900">
+      <section className="relative h-[380px] overflow-hidden bg-brand-900 md:h-[460px]">
         <Image src={d.image} alt={d.name} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-10 text-white">
           <Link href="/destinations/" className="mb-3 text-sm text-white/80 hover:text-white">← All destinations</Link>
-          <h1 className="text-5xl font-semibold md:text-6xl">{d.name}</h1>
-          <p className="mt-2 text-lg text-white/85">{d.state} · {d.tagline}</p>
+          <h1 className="text-4xl font-semibold md:text-6xl">{d.name}</h1>
+          <p className="mt-2 text-base text-white/85 md:text-lg">{d.state} · {d.tagline}</p>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[1fr_340px]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-10 pb-28 lg:grid-cols-[1fr_340px] lg:py-12 lg:pb-12">
         <div>
           <p className="text-lg leading-relaxed text-ink/90">{d.blurb}</p>
 
@@ -72,6 +72,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <p className="mt-3 text-center text-xs text-muted">You&apos;ll get three plans with exact prices.</p>
           </div>
         </aside>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <div>
+            <div className="text-[11px] text-muted">{d.suggestedNights} nights, from</div>
+            <div className="font-display text-xl font-semibold leading-tight text-brand-800">{inr(d.perNight * d.suggestedNights)} <span className="text-xs font-normal text-muted">pp</span></div>
+          </div>
+          <Link href={`/plan/?to=${d.slug}`} className="btn btn-primary">Plan a trip</Link>
+        </div>
       </div>
 
       {related.length > 0 && (
