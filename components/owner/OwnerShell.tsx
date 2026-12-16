@@ -34,9 +34,8 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
   return (
     <div className="flex flex-1 flex-col bg-[#f4f1ea] md:flex-row">
       {/* phone: a compact top bar replaces the sidebar */}
-      <div className="flex items-center justify-between bg-brand-900 px-4 py-3 text-brand-100 md:hidden">
+      <div className="bg-brand-900 px-4 py-3 text-brand-100 md:hidden">
         <Logo light />
-        <Link href="/" className="text-xs font-semibold text-saffron-400">View site →</Link>
       </div>
       <div className="sticky top-9 z-30 bg-brand-900 text-brand-100 md:hidden">
         <nav className="flex gap-1 overflow-x-auto px-3 pb-2.5">
@@ -67,7 +66,6 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
         <div className="mt-auto rounded-xl bg-white/8 p-3 text-xs text-brand-200">
           <div className="font-semibold text-white">Sharath</div>
           Owner · full access
-          <Link href="/" className="mt-2 block text-saffron-400 hover:underline">View public site →</Link>
         </div>
       </aside>
       <div className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
