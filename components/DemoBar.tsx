@@ -24,7 +24,7 @@ export default function DemoBar() {
 
   return (
     <div className="sticky top-0 z-50 bg-brand-900 text-white text-xs">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:gap-4 sm:px-4">
         <div className="flex items-center gap-3">
           <span className="rounded bg-saffron-500 px-1.5 py-0.5 font-bold tracking-wide text-[10px]">DEMO</span>
           <span className="hidden text-brand-100 md:inline">Sample site: no login needed. Switch the view to see each side.</span>
@@ -36,10 +36,10 @@ export default function DemoBar() {
               <button
                 key={o.role}
                 onClick={o.go}
-                className={`rounded-full px-3 py-1 font-semibold transition ${session.role === o.role ? "bg-white text-brand-800" : "text-white/80 hover:text-white"}`}
+                className={`rounded-full px-2.5 py-1 font-semibold transition sm:px-3 ${session.role === o.role ? "bg-white text-brand-800" : "text-white/80 hover:text-white"}`}
               >
                 {o.label}
-                {o.role === "customer" && session.role === "customer" && customer ? ` · ${customer.name.split(" ")[0]}` : ""}
+                {o.role === "customer" && session.role === "customer" && customer ? <span className="hidden sm:inline">{` · ${customer.name.split(" ")[0]}`}</span> : null}
               </button>
             ))}
           </div>
@@ -56,7 +56,8 @@ export default function DemoBar() {
             }}
             className={`ml-1 underline-offset-2 hover:underline ${sure ? "font-semibold text-saffron-400" : "text-brand-200 hover:text-white"}`}
           >
-            {sure ? "Click again to reset" : "Reset data"}
+            <span className="sm:hidden">{sure ? "Sure?" : "Reset"}</span>
+            <span className="hidden sm:inline">{sure ? "Click again to reset" : "Reset data"}</span>
           </button>
         </div>
       </div>
