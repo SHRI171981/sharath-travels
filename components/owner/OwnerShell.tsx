@@ -35,7 +35,7 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
     <div className="flex flex-1 flex-col bg-[#f4f1ea] md:flex-row">
       {/* phone: a compact top bar replaces the sidebar */}
       <div className="bg-brand-900 px-4 py-3 text-brand-100 md:hidden">
-        <Logo light />
+        <Logo light linked={false} />
       </div>
       <div className="sticky top-9 z-30 bg-brand-900 text-brand-100 md:hidden">
         <nav className="flex gap-1 overflow-x-auto px-3 pb-2.5">
@@ -50,7 +50,7 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
         </nav>
       </div>
       <aside className="sticky top-9 hidden h-[calc(100vh-2.25rem)] w-60 shrink-0 flex-col bg-brand-900 p-5 text-brand-100 md:flex">
-        <Logo light />
+        <Logo light linked={false} />
         <div className="mt-1 text-xs text-brand-200">Owner dashboard</div>
         <nav className="mt-8 space-y-1">
           {nav.map((n) => {
