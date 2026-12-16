@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import TripBuilder from "@/components/TripBuilder";
 
-export const metadata = { title: "Plan your trip | Sharath" };
+export const metadata = { title: "Plan your trip | Yonder" };
 
 export default function PlanPage() {
   return (

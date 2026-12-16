@@ -28,7 +28,7 @@ export default function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-brand-200">© Sharath. Demo build: all trips, customers and payments shown are sample data.</div>
+      <div className="border-t border-white/10 py-5 text-center text-xs text-brand-200">© Yonder. Demo build: all trips, customers and payments shown are sample data.</div>
     </footer>
   );
 }

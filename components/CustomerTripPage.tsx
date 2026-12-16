@@ -110,8 +110,8 @@ export default function CustomerTripPage() {
         </div>
 
         <div className="space-y-6 print:hidden">
-          <Section title="Messages" hint={`Chat with Sharath about this trip.`}>
-            <MessageThread trip={trip} viewer={interactive ? "customer" : "owner"} otherName={interactive ? "Sharath" : customer?.name.split(" ")[0] ?? "the customer"} />
+          <Section title="Messages" hint={`Chat with Yonder about this trip.`}>
+            <MessageThread trip={trip} viewer={interactive ? "customer" : "owner"} otherName={interactive ? "Yonder" : customer?.name.split(" ")[0] ?? "the customer"} />
           </Section>
           <Section title="Trip history"><Timeline events={trip.timeline} /></Section>
           {interactive && isLive(trip) && (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
-export const metadata = { title: "Page not found | Sharath" };
+export const metadata = { title: "Page not found | Yonder" };
 
 export default function NotFound() {
   return (

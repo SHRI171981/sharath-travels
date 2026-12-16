@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Sharath palette: deep lagoon teal, saffron accent, warm paper background. */
+/* Yonder palette: deep lagoon teal, saffron accent, warm paper background. */
 @theme inline {
   --color-paper: #fbf8f2;
   --color-ink: #17262b;

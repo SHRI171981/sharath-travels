@@ -1,6 +1,6 @@
 import MyTrips from "@/components/MyTrips";
 
-export const metadata = { title: "My trips | Sharath" };
+export const metadata = { title: "My trips | Yonder" };
 
 export default function MyTripsPage() {
   return (

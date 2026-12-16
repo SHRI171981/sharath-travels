@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import CustomerTripPage from "@/components/CustomerTripPage";
 
-export const metadata = { title: "Your trip | Sharath" };
+export const metadata = { title: "Your trip | Yonder" };
 
 export default function TripPage() {
   return (

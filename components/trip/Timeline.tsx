@@ -10,7 +10,7 @@ export default function Timeline({ events }: { events: TimelineEvent[] }) {
         <li key={e.id} className="relative">
           <span className={`absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-white ${dot[e.by]}`} />
           <div className="text-sm">{e.text}</div>
-          <div className="text-xs text-muted">{fmtDateTime(e.at)} · {e.by === "customer" ? "Customer" : e.by === "owner" ? "Sharath" : "System"}</div>
+          <div className="text-xs text-muted">{fmtDateTime(e.at)} · {e.by === "customer" ? "Customer" : e.by === "owner" ? "Yonder" : "System"}</div>
         </li>
       ))}
     </ol>

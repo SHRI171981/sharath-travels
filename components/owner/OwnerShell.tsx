@@ -64,7 +64,7 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
           })}
         </nav>
         <div className="mt-auto rounded-xl bg-white/8 p-3 text-xs text-brand-200">
-          <div className="font-semibold text-white">Sharath</div>
+          <div className="font-semibold text-white">Yonder</div>
           Owner · full access
         </div>
       </aside>

@@ -17,7 +17,7 @@ const steps = [
 const faqs = [
   ["How does a custom trip work?", "Tell us the places, dates and group. We send three priced plans. You approve one, pay an advance, and we handle the bookings."],
   ["Do I need an account?", "No password to remember. Send a request with your name and phone number and your trip page is created. Come back any time with your trip reference."],
-  ["How do I pay?", "By UPI or bank transfer, straight to Sharath. You enter the reference on your trip page, we confirm it, and the status changes to paid."],
+  ["How do I pay?", "By UPI or bank transfer, straight to Yonder. You enter the reference on your trip page, we confirm it, and the status changes to paid."],
   ["Can I change a plan after approving?", "Yes, before the balance is due. Message us from the trip page and we'll update the plan and the price."],
   ["Do you only plan trips from Bangalore and Mysuru?", "We start there, but we plan trips anywhere in India and can arrange pick-ups from other cities."],
 ];

@@ -123,7 +123,7 @@ export default function OwnerTripPage() {
               <div className="font-semibold">{c?.name}</div>
               <div className="text-muted">{c?.city}</div>
               <div className="mt-3 space-y-1"><div>📞 {c?.phone}</div><div>✉️ {c?.email}</div></div>
-              <div className="mt-3 text-xs text-muted">{db.trips.filter((t) => t.customerId === c?.id).length} trips with Sharath</div>
+              <div className="mt-3 text-xs text-muted">{db.trips.filter((t) => t.customerId === c?.id).length} trips with Yonder</div>
             </div>
           </Card>
           <Card title="Messages"><MessageThread trip={trip} viewer="owner" otherName={c?.name.split(" ")[0] ?? "Customer"} /></Card>

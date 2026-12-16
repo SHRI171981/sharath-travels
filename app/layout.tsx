@@ -7,7 +7,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Sharath | Tour packages and custom trips across India",
+  title: "Yonder | Tour packages and custom trips across India",
   description: "Plan a trip across India, get three plans to choose from, and follow your booking in one place.",
 };
 

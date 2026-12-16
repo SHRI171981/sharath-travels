@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import DestinationBrowser from "@/components/DestinationBrowser";
 
-export const metadata = { title: "Destinations | Sharath" };
+export const metadata = { title: "Destinations | Yonder" };
 
 export default function DestinationsPage() {
   return (

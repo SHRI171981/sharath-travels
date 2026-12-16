@@ -8,7 +8,7 @@ export default function Logo({ light = false, linked = true }: { light?: boolean
           <path d="M3 19 10 7l4 7 2-3 5 8Z" />
         </svg>
       </span>
-      <span className={`font-display text-xl font-semibold tracking-tight ${light ? "text-white" : "text-brand-800"}`}>Sharath</span>
+      <span className={`font-display text-xl font-semibold tracking-tight ${light ? "text-white" : "text-brand-800"}`}>Yonder</span>
     </>
   );
   // In the owner area the logo is just a mark, not a way back to the public site.
