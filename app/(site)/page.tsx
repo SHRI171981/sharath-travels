@@ -26,27 +26,27 @@ export default function Home() {
   return (
     <>
       {/* hero */}
-      <section className="relative min-h-[640px] overflow-hidden bg-brand-900 text-white">
+      <section className="relative min-h-[580px] overflow-hidden bg-brand-900 text-white md:min-h-[640px]">
         <Image src="/images/destinations/hero.webp" alt="Key Monastery in Spiti Valley" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-900/85 via-brand-900/45 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900/60 via-transparent to-transparent" />
-        <div className="relative mx-auto flex min-h-[640px] max-w-7xl flex-col justify-center px-4 pb-24 pt-32">
-          <h1 className="max-w-2xl text-5xl font-semibold leading-[1.05] md:text-7xl">
+        <div className="relative mx-auto flex min-h-[580px] max-w-7xl flex-col justify-center px-4 pb-12 pt-28 md:min-h-[640px] md:pb-24 md:pt-32">
+          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.05] sm:text-5xl md:text-7xl">
             All of India,
             <br />
             planned <span className="text-saffron-400">around you.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/85">
+          <p className="mt-5 max-w-xl text-base text-white/85 md:mt-6 md:text-lg">
             Package tours and fully custom routes. Tell us where, get three plans to choose from, and follow your booking from one page.
           </p>
-          <div className="mt-10 max-w-4xl">
+          <div className="mt-8 max-w-4xl md:mt-10">
             <HeroSearch />
           </div>
         </div>
       </section>
 
       {/* styles */}
-      <section className="mx-auto max-w-7xl px-4 pt-20">
+      <section className="mx-auto max-w-7xl px-4 pt-14 md:pt-20">
         <h2 className="text-3xl font-semibold md:text-4xl">What kind of trip are you dreaming of?</h2>
         <p className="mt-2 text-muted">Nine ways to travel, something for every age and budget.</p>
         <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -67,13 +67,13 @@ export default function Home() {
       </section>
 
       {/* how it works */}
-      <section className="mt-24 bg-saffron-100/60 py-20">
+      <section className="mt-14 bg-saffron-100/60 py-12 md:mt-24 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="text-3xl font-semibold md:text-4xl">From &ldquo;where should we go?&rdquo; to bags packed</h2>
           <p className="mt-2 max-w-xl text-muted">No forms to print, no endless calls. Four steps, and your trip lives on one page you can come back to.</p>
-          <div className="mt-10 grid gap-5 md:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-5">
             {steps.map((s) => (
-              <div key={s.n} className="card p-6">
+              <div key={s.n} className="card p-4 md:p-6">
                 <div className="grid h-9 w-9 place-items-center rounded-full bg-brand-700 font-display font-semibold text-white">{s.n}</div>
                 <h3 className="mt-4 text-lg font-semibold">{s.t}</h3>
                 <p className="mt-2 text-sm text-muted">{s.d}</p>
@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       {/* featured destinations */}
-      <section className="mx-auto max-w-7xl px-4 pt-20">
+      <section className="mx-auto max-w-7xl px-4 pt-14 md:pt-20">
         <div className="flex items-end justify-between">
           <div>
             <h2 className="text-3xl font-semibold md:text-4xl">Places people dream about</h2>
@@ -114,14 +114,14 @@ export default function Home() {
       </section>
 
       {/* month picker */}
-      <section className="mx-auto max-w-7xl px-4 pt-24">
+      <section className="mx-auto max-w-7xl px-4 pt-16 md:pt-24">
         <h2 className="text-3xl font-semibold md:text-4xl">Where&apos;s good in&hellip;</h2>
         <p className="mt-2 mb-6 text-muted">Pick a month and see the places at their best.</p>
         <MonthPicker />
       </section>
 
       {/* why */}
-      <section className="mx-auto mt-24 max-w-7xl px-4">
+      <section className="mx-auto mt-16 max-w-7xl px-4 md:mt-24">
         <h2 className="text-3xl font-semibold md:text-4xl">Everything a good travel desk does, done in the open</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* faq */}
-      <section className="mx-auto mt-24 max-w-3xl px-4">
+      <section className="mx-auto mt-16 max-w-3xl px-4 md:mt-24">
         <h2 className="text-3xl font-semibold md:text-4xl">Questions travellers ask</h2>
         <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
           {faqs.map(([q, a]) => (
@@ -154,8 +154,8 @@ export default function Home() {
       </section>
 
       {/* cta */}
-      <section className="mx-auto mt-24 max-w-7xl px-4">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-800 px-8 py-16 text-center text-white">
+      <section className="mx-auto mt-16 max-w-7xl px-4 md:mt-24">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-800 px-5 py-12 text-center text-white md:px-8 md:py-16">
           <Image src="/images/destinations/kerala.webp" alt="" fill sizes="100vw" className="object-cover opacity-25" />
           <div className="relative">
             <h2 className="text-3xl font-semibold md:text-5xl">Tell us where you want to go.</h2>
