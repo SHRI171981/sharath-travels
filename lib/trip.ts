@@ -92,10 +92,26 @@ export function nextStepForCustomer(t: Trip): string {
     case "advance_paid":
       return "Your trip is booked. The balance is due before you travel.";
     case "confirmed":
-      return "All paid. Your vouchers are ready below.";
+      return "All paid. You're set to travel. Print your itinerary below.";
     case "completed":
       return "Hope it was wonderful. We'd love to plan the next one.";
     case "cancelled":
       return "This trip was cancelled.";
   }
+}
+
+/** The advance is a percentage of the approved total, rounded to the nearest 100. */
+export const advanceAmount = (total: number, pct: number) => Math.round((total * pct) / 100 / 100) * 100;
+
+/** Start and end date of each stop in a trip, for the itinerary. */
+export function stopDates(t: Trip) {
+  const out: { start: Date; end: Date }[] = [];
+  let cursor = new Date(t.startDate);
+  for (const s of t.stops) {
+    const start = new Date(cursor);
+    cursor = new Date(cursor);
+    cursor.setDate(cursor.getDate() + s.nights);
+    out.push({ start, end: new Date(cursor) });
+  }
+  return out;
 }

@@ -3,7 +3,7 @@
 // The mock "backend". Every function here is what a real API endpoint would do.
 // When a FastAPI server replaces this, the screens keep calling these same functions.
 
-import { inr, approvedQuote, confirmedPaid, tripValue } from "../trip";
+import { advanceAmount, inr, approvedQuote, confirmedPaid, tripValue } from "../trip";
 import type { Customer, Message, Payment, Quote, Stop, Style, Tier, TimelineEvent, Trip } from "../types";
 import { DEMO_CUSTOMER_ID } from "./seed";
 import { getDB, getSession, resetAll, setSession, update } from "./store";
@@ -131,7 +131,7 @@ export function submitPayment(tripId: string, input: { kind: "advance" | "balanc
     const t = findTrip(db, tripId);
     if (!t) return;
     const total = tripValue(t);
-    const advance = Math.round((total * db.settings.advancePct) / 100 / 100) * 100;
+    const advance = advanceAmount(total, db.settings.advancePct);
     const amount = input.kind === "advance" ? advance : Math.max(0, total - advance);
     const p: Payment = { id: uid("p"), kind: input.kind, amount, method: input.method, reference: input.reference.trim(), status: "pending", at: nowIso() };
     t.payments.push(p);
