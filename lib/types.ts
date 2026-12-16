@@ -52,6 +52,7 @@ export interface Stop {
   destination: string; // slug
   nights: number;
   transportIn: Transport; // how the traveller reaches this stop
+  addons?: string[]; // ids of nearby add-ons (lib/addons.ts)
 }
 
 export interface QuoteLine {
@@ -95,6 +96,7 @@ export interface Trip {
   id: string;
   ref: string; // for example SH-1042, what a customer quotes on WhatsApp
   customerId: string;
+  origin: string; // starting city id (lib/geo.ts)
   adults: number;
   children: number;
   styles: Style[];

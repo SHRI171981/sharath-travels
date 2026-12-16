@@ -1,5 +1,6 @@
+import { addonById } from "./addons";
 import { bySlug } from "./destinations";
-import type { Customer, DB, Quote, Trip, TripStatus } from "./types";
+import type { Customer, DB, Quote, Stop, Trip, TripStatus } from "./types";
 
 export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
@@ -56,7 +57,10 @@ export const tripTitle = (t: Trip) => {
   return names.length > 2 ? `${names[0]} + ${names.length - 1} more` : names.join(" & ");
 };
 
-export const totalNights = (t: Trip) => t.stops.reduce((a, s) => a + s.nights, 0);
+/** Nights at a stop, including any extra nights from its add-ons (for example a Nubra overnight). */
+export const stopNights = (s: Stop) => s.nights + (s.addons ?? []).reduce((a, id) => a + (addonById(id)?.nights ?? 0), 0);
+
+export const totalNights = (t: Trip) => t.stops.reduce((a, s) => a + stopNights(s), 0);
 
 export const approvedQuote = (t: Trip): Quote | undefined => t.quotes.find((q) => q.tier === t.approvedTier);
 
@@ -110,7 +114,7 @@ export function stopDates(t: Trip) {
   for (const s of t.stops) {
     const start = new Date(cursor);
     cursor = new Date(cursor);
-    cursor.setDate(cursor.getDate() + s.nights);
+    cursor.setDate(cursor.getDate() + stopNights(s));
     out.push({ start, end: new Date(cursor) });
   }
   return out;
