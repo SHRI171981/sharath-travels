@@ -17,7 +17,7 @@ export default function PaymentPanel({ trip, settings, interactive }: { trip: Tr
 
   const due: "advance" | "balance" | null =
     trip.status === "approved" ? "advance" : trip.status === "advance_paid" ? "balance" : null;
-  const dueAmount = due === "advance" ? advance : Math.max(0, total - advance);
+  const dueAmount = due === "advance" ? advance : Math.max(0, total - paid);
 
   const pay = () => {
     if (reference.trim().length < 4) return setErr("Enter the UPI or bank reference number so we can match your payment.");

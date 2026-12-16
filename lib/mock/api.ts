@@ -136,7 +136,8 @@ export function submitPayment(tripId: string, input: { kind: "advance" | "balanc
     if (!t) return;
     const total = tripValue(t);
     const advance = advanceAmount(total, db.settings.advancePct);
-    const amount = input.kind === "advance" ? advance : Math.max(0, total - advance);
+    // the balance is whatever is still unpaid, so changing the advance % later can never leave a gap
+    const amount = input.kind === "advance" ? advance : Math.max(0, total - confirmedPaid(t));
     const p: Payment = { id: uid("p"), kind: input.kind, amount, method: input.method, reference: input.reference.trim(), status: "pending", at: nowIso() };
     t.payments.push(p);
     addEvent(t, `Customer reported ${input.kind === "advance" ? "the advance" : "the balance"} of ${inr(amount)} by ${input.method.toUpperCase()}`, "customer");
