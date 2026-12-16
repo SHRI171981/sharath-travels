@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { bySlug } from "@/lib/destinations";
 import { findMyTrip, viewAsCustomer } from "@/lib/mock/api";
+import { DEMO_CUSTOMER_ID } from "@/lib/mock/seed";
 import { useDB, useSession } from "@/lib/mock/store";
 import { fmtDate, inr, isLive, nextStepForCustomer, totalNights, tripTitle, tripValue } from "@/lib/trip";
 import StatusBadge from "./StatusBadge";
@@ -44,7 +45,7 @@ export default function MyTrips() {
           </form>
         </div>
         <div className="mt-5 rounded-2xl border border-dashed border-line p-5 text-center text-sm text-muted">
-          Looking around? <button className="font-semibold text-brand-600 hover:underline" onClick={() => { viewAsCustomer(); }}>View as the demo customer</button> to see a full account, or <Link href="/plan/" className="font-semibold text-brand-600 hover:underline">plan a new trip</Link>.
+          Looking around? <button className="font-semibold text-brand-600 hover:underline" onClick={() => { viewAsCustomer(DEMO_CUSTOMER_ID); }}>View as the demo customer</button> to see a full account, or <Link href="/plan/" className="font-semibold text-brand-600 hover:underline">plan a new trip</Link>.
         </div>
       </div>
     );
