@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { inr, inrShort } from "@/lib/trip";
 
 // One series, one hue. Rounded data ends, thin recessive grid, labels on the few bars, hover for the exact number.
@@ -11,8 +11,17 @@ const TEXT = "#5d6e73";
 
 export function RevenueChart({ data }: { data: { label: string; value: number }[] }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 560;
-  const H = 240;
+  // draw at the real width so the text is the same size on a phone and on a laptop
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(560);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const H = W < 420 ? 220 : 240;
   const pad = { l: 44, r: 8, t: 20, b: 28 };
   const max = Math.max(1, ...data.map((d) => d.value));
   // round the axis max up to a tidy number
@@ -24,8 +33,8 @@ export function RevenueChart({ data }: { data: { label: string; value: number }[
   const ticks = [0, 0.5, 1].map((f) => f * top);
 
   return (
-    <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Revenue received by month">
+    <div ref={box} className="relative">
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block w-full" role="img" aria-label="Revenue received by month">
         {ticks.map((t) => {
           const y = pad.t + ih - (t / top) * ih;
           return (

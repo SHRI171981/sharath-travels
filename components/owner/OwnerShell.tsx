@@ -32,7 +32,24 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <div className="flex flex-1 bg-[#f4f1ea]">
+    <div className="flex flex-1 flex-col bg-[#f4f1ea] md:flex-row">
+      {/* phone: a compact top bar replaces the sidebar */}
+      <div className="flex items-center justify-between bg-brand-900 px-4 py-3 text-brand-100 md:hidden">
+        <Logo light />
+        <Link href="/" className="text-xs font-semibold text-saffron-400">View site →</Link>
+      </div>
+      <div className="sticky top-9 z-30 bg-brand-900 text-brand-100 md:hidden">
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-2.5">
+          {nav.map((n) => {
+            const on = n.href === "/owner/" ? pathname === "/owner" || pathname === "/owner/" : pathname.startsWith(n.href.replace(/\/$/, ""));
+            return (
+              <Link key={n.href} href={n.href} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-white text-brand-800" : "bg-white/10 text-white"}`}>
+                {n.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
       <aside className="sticky top-9 hidden h-[calc(100vh-2.25rem)] w-60 shrink-0 flex-col bg-brand-900 p-5 text-brand-100 md:flex">
         <Logo light />
         <div className="mt-1 text-xs text-brand-200">Owner dashboard</div>
@@ -53,7 +70,7 @@ export default function OwnerShell({ children }: { children: React.ReactNode }) 
           <Link href="/" className="mt-2 block text-saffron-400 hover:underline">View public site →</Link>
         </div>
       </aside>
-      <div className="min-w-0 flex-1 p-6 lg:p-8">{children}</div>
+      <div className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
     </div>
   );
 }
