@@ -7,8 +7,8 @@ import { useSyncExternalStore } from "react";
 import type { DB, Session } from "../types";
 import { DB_VERSION, seed } from "./seed";
 
-const DB_KEY = "sharath_db_v1";
-const SESSION_KEY = "sharath_session_v1";
+const DB_KEY = "yonder_db_v1";
+const SESSION_KEY = "yonder_session_v1";
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());

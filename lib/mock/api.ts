@@ -210,7 +210,7 @@ export function cancelTrip(tripId: string, by: "customer" | "owner") {
     const t = findTrip(db, tripId);
     if (!t) return;
     t.status = "cancelled";
-    addEvent(t, by === "owner" ? "Trip cancelled by Sharath" : "Customer cancelled the trip", by);
+    addEvent(t, by === "owner" ? "Trip cancelled by Yonder" : "Customer cancelled the trip", by);
   });
 }
 

@@ -97,7 +97,7 @@ export function seed(): DB {
     });
   }
 
-  const settings = { upiId: "sharath@upi", bankName: "Sharath Travels (sample)", bankAccount: "0000 0000 0000", bankIfsc: "SAMP0000001", advancePct: 30 };
+  const settings = { upiId: "yonder@upi", bankName: "Yonder Travels (sample)", bankAccount: "0000 0000 0000", bankIfsc: "SAMP0000001", advancePct: 30 };
 
   let refCounter = 1000;
   const trips: Trip[] = [];
