@@ -33,7 +33,9 @@ export function viewAsOwner() {
   setSession({ role: "owner", customerId: getSession().customerId });
 }
 export function viewAsCustomer(customerId?: string) {
-  setSession({ role: "customer", customerId: customerId ?? getSession().customerId ?? DEMO_CUSTOMER_ID });
+  const wanted = customerId ?? getSession().customerId;
+  const exists = getDB()?.customers.some((c) => c.id === wanted);
+  setSession({ role: "customer", customerId: exists && wanted ? wanted : DEMO_CUSTOMER_ID });
 }
 export function resetDemo() {
   resetAll();

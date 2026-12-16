@@ -48,6 +48,9 @@ export function getDB(): DB | null {
     value = seed();
     const fresh = JSON.stringify(value);
     localStorage.setItem(DB_KEY, fresh);
+    // a saved session may point at a customer that no longer exists in the new data
+    localStorage.removeItem(SESSION_KEY);
+    sessionCache = { raw: undefined, value: VISITOR };
     dbCache = { raw: fresh, value };
     return value;
   }
