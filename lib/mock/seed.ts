@@ -1,9 +1,11 @@
+import { addonsFor } from "../addons";
 import { bySlug } from "../destinations";
+import { origins } from "../geo";
 import { buildQuotes, estimateTrip } from "../pricing";
 import { approvedQuote, inr, totalNights } from "../trip";
 import type { Customer, DB, Message, Payment, Stop, Style, Tier, TimelineEvent, Transport, Trip, TripStatus } from "../types";
 
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 export const DEMO_CUSTOMER_ID = "c-demo";
 
 // Small seeded random generator so the demo data is the same shape on every reset.
@@ -120,11 +122,24 @@ export function seed(): DB {
     }));
     const customer = customers.find((c) => c.id === opts.customerId)!;
     const first = customer.name.split(" ")[0];
+    const origin = origins.find((o) => o.name === customer.city)?.id ?? "bengaluru";
+    // some travellers add a nearby day trip or overnight to a stop
+    for (const st of stops) {
+      const pool = addonsFor(st.destination).filter((x) => x.nights <= 1);
+      const chosen: string[] = [];
+      if (r() < 0.45) chosen.push(pick(pool).id);
+      if (r() < 0.15) {
+        const more = pick(pool).id;
+        if (!chosen.includes(more)) chosen.push(more);
+      }
+      if (chosen.length) st.addons = chosen;
+    }
     const note = pick(CUSTOMER_NOTES);
     const trip: Trip = {
       id: uid("t"),
       ref: `SH-${++refCounter}`,
       customerId: opts.customerId,
+      origin,
       adults: opts.adults,
       children: opts.children,
       styles: route.styles,
@@ -134,7 +149,7 @@ export function seed(): DB {
       notes: note,
       status,
       createdAt: iso(createdMs),
-      estimate: estimateTrip(stops, opts.adults, opts.children),
+      estimate: estimateTrip(stops, opts.adults, opts.children, origin),
       quotes: [],
       payments: [],
       messages: [],
@@ -153,7 +168,7 @@ export function seed(): DB {
 
     // quotes go out within a day or two
     const quotedMs = createdMs + between(3, 30) * 3600000;
-    trip.quotes = buildQuotes(stops, opts.adults, opts.children).map((q) => ({
+    trip.quotes = buildQuotes(stops, opts.adults, opts.children, origin).map((q) => ({
       ...q,
       summary: q.tier === "economy" ? "Smart stays, shared transfers" : q.tier === "comfort" ? "4-star stays, private cab" : "Boutique stays, private guide",
     }));

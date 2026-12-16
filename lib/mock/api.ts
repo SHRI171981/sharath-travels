@@ -61,6 +61,7 @@ function upsertCustomer(db: { customers: Customer[] }, c: ContactInput): Custome
 // ---------- trips (customer side)
 
 export interface TripRequest {
+  origin: string;
   adults: number;
   children: number;
   styles: Style[];
