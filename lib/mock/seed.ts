@@ -3,7 +3,7 @@ import { buildQuotes, estimateTrip } from "../pricing";
 import { approvedQuote, inr, totalNights } from "../trip";
 import type { Customer, DB, Message, Payment, Stop, Style, Tier, TimelineEvent, Transport, Trip, TripStatus } from "../types";
 
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 export const DEMO_CUSTOMER_ID = "c-demo";
 
 // Small seeded random generator so the demo data is the same shape on every reset.
@@ -38,6 +38,10 @@ const ROUTES: { stops: [string, number][]; styles: Style[] }[] = [
   { stops: [["munnar", 3], ["kerala", 3], ["goa", 3]], styles: ["family", "beaches"] },
   { stops: [["jaipur", 3]], styles: ["heritage", "family"] },
   { stops: [["kashmir", 4], ["manali", 3]], styles: ["hills", "honeymoon"] },
+  { stops: [["spiti", 6]], styles: ["adventure", "solo"] },
+  { stops: [["ladakh", 6]], styles: ["adventure", "friends"] },
+  { stops: [["munnar", 3], ["kerala", 3]], styles: ["honeymoon", "hills"] },
+  { stops: [["jaipur", 3], ["udaipur", 3]], styles: ["heritage", "honeymoon"] },
 ];
 
 const BUDGETS = ["Show me all three", "Show me all three", "Under ₹50,000", "₹50,000 – ₹1,00,000", "₹1,00,000 – ₹2,00,000", "Above ₹2,00,000"];
@@ -53,6 +57,14 @@ const CUSTOMER_NOTES = [
 ];
 
 const DAY = 86400000;
+
+/** Pick a route whose places are all in season for the month the trip starts. */
+function routeForMonth(startMs: number, pickFrom: <T>(a: T[]) => T) {
+  const m = new Date(startMs).getMonth() + 1;
+  const score = (rt: (typeof ROUTES)[number]) => rt.stops.filter(([slug]) => bySlug(slug)!.bestMonths.includes(m)).length / rt.stops.length;
+  const best = Math.max(...ROUTES.map(score));
+  return pickFrom(ROUTES.filter((rt) => score(rt) === best));
+}
 
 export function seed(): DB {
   const now = Date.now();
@@ -204,9 +216,9 @@ export function seed(): DB {
 
   // The demo customer has three trips in different stages, so "My trips" always looks real.
   trips.push(
-    makeTrip({ customerId: DEMO_CUSTOMER_ID, route: ROUTES[0], createdAgo: 118, startInDays: -92, status: "completed", adults: 2, children: 0, tier: "comfort" }),
+    makeTrip({ customerId: DEMO_CUSTOMER_ID, route: ROUTES[2], createdAgo: 118, startInDays: -92, status: "completed", adults: 2, children: 0, tier: "comfort" }),
     makeTrip({ customerId: DEMO_CUSTOMER_ID, route: ROUTES[1], createdAgo: 26, startInDays: 19, status: "confirmed", adults: 2, children: 0, tier: "comfort" }),
-    makeTrip({ customerId: DEMO_CUSTOMER_ID, route: ROUTES[2], createdAgo: 2, startInDays: 55, status: "quoted", adults: 2, children: 0 }),
+    makeTrip({ customerId: DEMO_CUSTOMER_ID, route: ROUTES[4], createdAgo: 2, startInDays: 55, status: "quoted", adults: 2, children: 0 }),
   );
 
   // upcoming and in-pipeline trips for other customers
@@ -222,7 +234,7 @@ export function seed(): DB {
     trips.push(
       makeTrip({
         customerId: pick(customers.slice(1)).id,
-        route: pick(ROUTES),
+        route: routeForMonth(now + u.start * DAY, pick),
         createdAgo: u.ago,
         startInDays: u.start,
         status: u.status,
@@ -239,7 +251,7 @@ export function seed(): DB {
     trips.push(
       makeTrip({
         customerId: pick(customers.slice(1)).id,
-        route: pick(ROUTES),
+        route: routeForMonth(now - startedAgo * DAY, pick),
         createdAgo: startedAgo + between(14, 40),
         startInDays: -startedAgo,
         status,
