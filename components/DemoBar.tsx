@@ -1,8 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { resetDemo, viewAsCustomer, viewAsOwner, viewAsVisitor } from "@/lib/mock/api";
+import { viewAsCustomer, viewAsOwner, viewAsVisitor } from "@/lib/mock/api";
 import { useDB, useSession } from "@/lib/mock/store";
 
 /**
@@ -14,7 +13,6 @@ export default function DemoBar() {
   const session = useSession();
   const db = useDB();
   const customer = db?.customers.find((c) => c.id === session.customerId);
-  const [sure, setSure] = useState(false);
 
   const opts: { role: "visitor" | "customer" | "owner"; label: string; go: () => void }[] = [
     { role: "visitor", label: "Visitor", go: () => { viewAsVisitor(); router.push("/"); } },
@@ -43,22 +41,6 @@ export default function DemoBar() {
               </button>
             ))}
           </div>
-          <button
-            onClick={() => {
-              if (!sure) {
-                setSure(true);
-                setTimeout(() => setSure(false), 4000);
-                return;
-              }
-              setSure(false);
-              resetDemo();
-              router.push("/");
-            }}
-            className={`ml-1 underline-offset-2 hover:underline ${sure ? "font-semibold text-saffron-400" : "text-brand-200 hover:text-white"}`}
-          >
-            <span className="sm:hidden">{sure ? "Sure?" : "Reset"}</span>
-            <span className="hidden sm:inline">{sure ? "Click again to reset" : "Reset data"}</span>
-          </button>
         </div>
       </div>
     </div>
