@@ -1,0 +1,11 @@
+# Sharath demo: a static site (no server, the backend runs in the browser).
+# In Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: shri-sharath-travels
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
