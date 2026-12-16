@@ -42,10 +42,10 @@ export default function OwnerTripPage() {
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-semibold md:text-4xl">{tripTitle(trip)}</h1>
+            <h1 className="text-2xl font-semibold sm:text-3xl md:text-4xl">{tripTitle(trip)}</h1>
             <StatusBadge status={trip.status} owner />
           </div>
-          <p className="mt-1 text-sm text-muted">{trip.ref} · {c?.name} · starts {fmtDate(trip.startDate)} · {totalNights(trip)} nights · {trip.adults + trip.children} travellers</p>
+          <p className="mt-1 text-sm text-muted">{trip.ref} · {c?.name} · starts {fmtDate(trip.startDate)} · {totalNights(trip)} nights · {trip.adults + trip.children} traveller{trip.adults + trip.children > 1 ? "s" : ""}</p>
         </div>
         <div className="flex gap-2">
           {trip.status === "confirmed" && <button className="btn btn-dark" onClick={() => completeTrip(trip.id)}>Mark as completed</button>}
@@ -59,11 +59,11 @@ export default function OwnerTripPage() {
 
       <div className="mt-5 rounded-2xl bg-white p-6"><TripProgress status={trip.status} /></div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           <Card title="The request">
             <dl className="grid gap-4 text-sm sm:grid-cols-4">
-              <div><dt className="text-muted">Travellers</dt><dd className="font-semibold">{trip.adults} adults{trip.children ? `, ${trip.children} children` : ""}</dd></div>
+              <div><dt className="text-muted">Travellers</dt><dd className="font-semibold">{trip.adults} adult{trip.adults > 1 ? "s" : ""}{trip.children ? `, ${trip.children} child${trip.children > 1 ? "ren" : ""}` : ""}</dd></div>
               <div><dt className="text-muted">Budget</dt><dd className="font-semibold">{trip.budget}</dd></div>
               <div><dt className="text-muted">Customer&apos;s estimate</dt><dd className="font-semibold">{inr(trip.estimate)}</dd></div>
               <div><dt className="text-muted">Received</dt><dd className="font-semibold">{fmtDateTime(trip.createdAt)}</dd></div>

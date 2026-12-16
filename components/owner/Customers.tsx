@@ -26,9 +26,29 @@ export default function Customers() {
           <h1 className="text-3xl font-semibold md:text-4xl">Customers</h1>
           <p className="mt-1 text-sm text-muted">{db.customers.length} customers, biggest spenders first.</p>
         </div>
-        <input className="input !w-64" placeholder="Search name, city or phone" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input md:!w-64" placeholder="Search name, city or phone" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
-      <div className="mt-5 overflow-x-auto rounded-2xl bg-white">
+      {/* phone: one card per customer */}
+      <div className="mt-5 space-y-3 md:hidden">
+        {rows.map(({ c, trips, spent, last }) => (
+          <div key={c.id} className="rounded-2xl bg-white p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="font-semibold">{c.name}</div>
+                <div className="text-xs text-muted">{c.city || "—"} · {c.phone}</div>
+              </div>
+              <div className="text-right">
+                <div className="font-display text-lg font-semibold text-brand-800">{spent ? inr(spent) : "—"}</div>
+                <div className="text-xs text-muted">{trips.length} trip{trips.length === 1 ? "" : "s"}</div>
+              </div>
+            </div>
+            {last && <Link href={`/owner/trips/trip/?id=${last.id}`} className="mt-3 block text-sm text-brand-600">{tripTitle(last)} · {fmtDate(last.startDate)} →</Link>}
+          </div>
+        ))}
+        {rows.length === 0 && <div className="rounded-2xl bg-white p-8 text-center text-sm text-muted">No customers match.</div>}
+      </div>
+
+      <div className="mt-5 hidden overflow-x-auto rounded-2xl bg-white md:block">
         <table className="w-full min-w-[760px] text-left text-sm">
           <thead className="border-b border-line text-xs text-muted">
             <tr>
